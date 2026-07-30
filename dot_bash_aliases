@@ -1,0 +1,102 @@
+# ==============================================================================
+# НАСТРОЙКА EZA / LS
+# ==============================================================================
+if command -v eza >/dev/null 2>&1; then
+    # Базовый и расширенный вывод eza
+    alias ls='eza --icons=always --color=always --group-directories-first'
+    alias ll='eza -lhGF --git --color=always --group-directories-first'
+    # alias la='eza -lbhHigUmuSa --time-style=long-iso --git --color-scale'
+    # alias la='eza -lahg --icons=always --git --color-scale --group-directories-first'
+    alias la='eza -lahg --icons=always --git --group-directories-first --color-scale--color=always'
+    alias lt='eza --tree --level=2 --icons --group-directories-first'
+    alias lgit='eza -lh --git-tree --icons --group-directories-first'
+    alias ltime='eza -lhd --sort=modified --icons --group-directories-first'
+else
+    # Определение ОС для корректных флагов стандартного ls
+    if [ "$(uname)" = "Darwin" ]; then
+        _LS_CMD="\ls -G"
+    else
+        _LS_CMD="\ls --color=always"
+    fi
+
+    # используем $_LS_CMD вместо ls
+    alias ls="$_LS_CMD -h"
+    alias ll="$_LS_CMD -lhF"
+    
+    # Флаг --time-style работает только на Linux (GNU)
+    if [ "$(uname)" = "Linux" ]; then
+        alias la="$_LS_CMD -laHiS --time-style=long-iso"
+    else
+        alias la="$_LS_CMD -laHiS"
+    fi
+    
+    alias lt='tree -L 2 2>/dev/null || echo "Утилита tree не установлена"'
+    alias lgit='git status -v && git ls-files'
+    alias ltime="$_LS_CMD -lhd --sort=time"
+    unset _LS_CMD
+fi
+
+# ==============================================================================
+# НАСТРОЙКА BAT / CAT
+# ==============================================================================
+if command -v bat >/dev/null 2>&1; then
+    _BAT_CMD="bat"
+elif command -v batcat >/dev/null 2>&1; then
+    _BAT_CMD="batcat"
+fi
+
+if [ ! -z "$_BAT_CMD" ]; then
+    # Системный пейджер
+    export PAGER="$_BAT_CMD --paging=always"
+    # col -bx очищает вывод man от артефактов жирного шрифта/подчеркивания
+    export MANPAGER="sh -c 'col -bx | $_BAT_CMD -l man -p'"
+
+    # Алиасы
+    alias cat="$_BAT_CMD --style=plain" 
+    alias bat="$_BAT_CMD"
+    alias batp="$_BAT_CMD --style=plain"
+    alias catn="$_BAT_CMD --style=numbers" 
+    alias catb="$_BAT_CMD --style=full" 
+
+    # Интерактивный поиск (добавлена проверка наличия fzf)
+    if command -v fzf >/dev/null 2>&1; then
+        alias fif="fzf --preview '$_BAT_CMD --style=numbers --color=always --line-range :500 {}'"
+    else
+        alias fif="echo 'fzf не установлен'"
+    fi
+
+    # Просмотр JSON (добавлена проверка наличия jq)
+    if command -v jq >/dev/null 2>&1; then
+        alias jcat="jq . | $_BAT_CMD -l json --style=plain"
+    else
+        alias jcat="$_BAT_CMD -l json --style=plain"
+    fi
+
+    # Красивый вывод логов (исправлен tail -f для bat)
+    bat-log() {
+        if [ -f "$1" ]; then
+            $_BAT_CMD --tail=100 -f "$1" -l log
+        else
+            echo "Файл не найден"
+        fi
+    }
+
+    # Функции очистки конфигов
+    clean-conf() {
+        if [ -f "$1" ]; then
+            grep -v -E '^\s*(#|;|$)' "$1" | "$_BAT_CMD" --style=plain
+        else
+            echo "Файл не найден"
+        fi
+    }
+else
+    # Фоллбеки, если bat отсутствует
+    alias catn="grep -n '^'"
+    alias fif="echo 'fzf/bat не установлены'"
+    alias jcat="jq . 2>/dev/null || cat"
+    
+    bat-log() { tail -n 100 -f "$1"; }
+    clean-conf() { [ -f "$1" ] && grep -v -E '^\s*(#|;|$)' "$1"; }
+fi
+unset _BAT_CMD
+
