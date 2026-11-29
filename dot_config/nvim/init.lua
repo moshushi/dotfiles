@@ -39,7 +39,7 @@ vim.pack.add({
   gh .. "stevearc/conform.nvim",
 
   -- Стек SDET: REST API (.http / .hurl) и раннер автотестов
-  gh .. "mistweaverco/kulala.nvim",
+  gh .. "heilgar/nvim-http-client",
   gh .. "jellydn/hurl.nvim",
   gh .. "nvim-neotest/neotest",
   gh .. "nvim-neotest/nvim-nio",

@@ -1,22 +1,21 @@
--- 1. Kulala.nvim для .http файлов (локальный лидер = Пробел)
-local kulala_ok, kulala = pcall(require, "kulala")
-if kulala_ok then
-  kulala.setup({
-    default_view = "body",
-    default_env = "dev",
-  })
+-- 1. nvim-http-client (heilgar/nvim-http-client) для .http файлов (локальный лидер = Пробел)
+local http_ok, http_client = pcall(require, "http_client")
+if http_ok then
+  http_client.setup({})
 
   vim.api.nvim_create_autocmd("FileType", {
     pattern = "http",
     callback = function(ev)
       local opts = { buffer = ev.buf }
-      vim.keymap.set("n", "<localleader>r", function() kulala.run() end, opts)
-      vim.keymap.set("n", "<localleader>a", function() kulala.run_all() end, opts)
-      vim.keymap.set("n", "<localleader>i", function() kulala.inspect() end, opts)
-      vim.keymap.set("n", "<localleader>e", function() kulala.set_selected_env() end, opts)
+      vim.keymap.set("n", "<localleader>r", "<cmd>HttpRun<CR>", opts)
+      vim.keymap.set("n", "<localleader>a", "<cmd>HttpRunAll<CR>", opts)
+      vim.keymap.set("n", "<localleader>i", "<cmd>HttpDryRun<CR>", opts)
+      vim.keymap.set("n", "<localleader>c", "<cmd>HttpCopyCurl<CR>", opts)
+      vim.keymap.set("n", "<localleader>e", "<cmd>HttpEnv<CR>", opts)
     end,
   })
 end
+
 
 -- 2. Hurl.nvim для .hurl файлов (локальный лидер = Пробел)
 local hurl_ok, hurl = pcall(require, "hurl")
