@@ -1,0 +1,11 @@
+unlet! skip_defaults_vim
+source $VIMRUNTIME/defaults.vim
+
+"set clipboard=unnamedplus
+
+if executable('wl-copy') && executable('wl-paste')
+	xnoremap <silent> y y:call system('wl-copy', @")<CR>
+	nnoremap <silent> yy yy:call system('wl-copy', @")<CR>
+	nnoremap <silent> p :let @"=substitute(system('wl-paste --no-newline'), "\r", '', 'g')<CR>p
+	nnoremap <silent> P :let @"=substitute(system('wl-paste --no-newline'), "\r", '', 'g')<CR>P
+endif
