@@ -6,7 +6,7 @@
   "image": "terminal-ide-base:latest",
 
   // Проброс SSH-агента хоста (для git pull/push без копирования ключей)
-  // и локальных секретов проекта из .env (если файл существует на хосте)
+  // и локальных секретов проекта из .env (файл должен существовать на хосте до старта)
   "runArgs": [
     "--env-file", "${localWorkspaceFolder}/.env"
   ],
@@ -18,10 +18,11 @@
   },
 
   // Автоматическая персонализация контейнера при первом создании:
-  // 1. Скачиваем и применяем ваши личные dotfiles (рендерятся контейнерные ветки: C-Space, OSC 52)
-  // 2. Доставляем недостающие проектные тулзы (если в проекте есть свой .mise.toml)
-  // 3. Поднимаем изолированное Python-окружение проекта через uv (если есть pyproject.toml)
-  "postCreateCommand": "chezmoi init --apply https://github.com/<ВАШ_GITHUB_ЛОГИН>/dotfiles.git && mise install --yes && ([ -f pyproject.toml ] && uv sync || true)",
+  // 1. Добавляем отпечаток github.com в known_hosts (чтобы SSH не завис на интерактивном вопросе)
+  // 2. Скачиваем по SSH и применяем ваши личные dotfiles (рендерятся контейнерные ветки: C-Space, OSC 52)
+  // 3. Доставляем недостающие проектные тулзы (если в проекте есть свой .mise.toml)
+  // 4. Поднимаем изолированное Python-окружение проекта через uv (если есть pyproject.toml)
+  "postCreateCommand": "mkdir -p ~/.ssh && ssh-keyscan -H github.com >> ~/.ssh/known_hosts 2>/dev/null && chezmoi init --apply git@github.com:<ВАШ_GITHUB_ЛОГИН>/dotfiles.git && mise install --yes && ([ -f pyproject.toml ] && uv sync || true)",
 
   "remoteUser": "root"
 }
