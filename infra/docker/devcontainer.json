@@ -1,0 +1,27 @@
+// Шаблон конфигурации DevContainer (infra/docker/devcontainer.json).
+// При старте нового проекта скопируйте этот файл в <корень_проекта>/.devcontainer/devcontainer.json
+// и замените <ВАШ_GITHUB_ЛОГИН> на ваш реальный логин на GitHub.
+{
+  "name": "Terminal IDE DevContainer",
+  "image": "terminal-ide-base:latest",
+
+  // Проброс SSH-агента хоста (для git pull/push без копирования ключей)
+  // и локальных секретов проекта из .env (если файл существует на хосте)
+  "runArgs": [
+    "--env-file", "${localWorkspaceFolder}/.env"
+  ],
+  "mounts": [
+    "source=${localEnv:SSH_AUTH_SOCK},target=/ssh-agent,type=bind"
+  ],
+  "containerEnv": {
+    "SSH_AUTH_SOCK": "/ssh-agent"
+  },
+
+  // Автоматическая персонализация контейнера при первом создании:
+  // 1. Скачиваем и применяем ваши личные dotfiles (рендерятся контейнерные ветки: C-Space, OSC 52)
+  // 2. Доставляем недостающие проектные тулзы (если в проекте есть свой .mise.toml)
+  // 3. Поднимаем изолированное Python-окружение проекта через uv (если есть pyproject.toml)
+  "postCreateCommand": "chezmoi init --apply https://github.com/<ВАШ_GITHUB_ЛОГИН>/dotfiles.git && mise install --yes && ([ -f pyproject.toml ] && uv sync || true)",
+
+  "remoteUser": "root"
+}

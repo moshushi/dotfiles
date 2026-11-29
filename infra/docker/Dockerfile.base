@@ -1,0 +1,50 @@
+# Управляется в репозитории dotfiles (infra/docker/Dockerfile.base)
+# Сборка из папки infra/docker/:
+#   docker build -f Dockerfile.base -t terminal-ide-base:latest .
+
+FROM ghcr.io/astral-sh/uv:python3.13-bookworm-slim
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    LANG=C.UTF-8 \
+    LC_ALL=C.UTF-8 \
+    MISE_DATA_DIR="/root/.local/share/mise" \
+    MISE_CONFIG_DIR="/root/.config/mise" \
+    MISE_CACHE_DIR="/root/.cache/mise" \
+    MISE_YES=1 \
+    PATH="/root/.local/share/mise/shims:/root/.local/bin:${PATH}"
+
+# 1. Системные пакеты, компиляторы (для nvim-treesitter и Python C-расширений), zsh и tmux
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates \
+    curl \
+    wget \
+    git \
+    openssh-client \
+    zsh \
+    tmux \
+    build-essential \
+    pkg-config \
+    libssl-dev \
+    unzip \
+    tar \
+    gzip \
+    procps \
+    locales \
+    && rm -rf /var/lib/apt/lists/* \
+    && chsh -s /usr/bin/zsh root
+
+# 2. Установка chezmoi и mise
+RUN sh -c "$(curl -fsLS get.chezmoi.io)" -- -b /usr/local/bin \
+    && curl https://mise.run | MISE_INSTALL_PATH=/usr/local/bin/mise sh
+
+# 3. Прогрев кэша CLI-утилит и рантаймов из mise.base.toml (без личных dotfiles)
+COPY mise.base.toml /root/.config/mise/config.toml
+RUN mise install --yes \
+    && mise cache clear \
+    && rm -f /root/.config/mise/config.toml
+
+# 4. Базовая директория для монтирования проектов
+WORKDIR /workspaces
+
+SHELL ["/usr/bin/zsh", "-c"]
+CMD ["zsh"]
