@@ -17,7 +17,26 @@ alias grep='grep --color=auto'
 alias v='nvim'
 alias lg='lazygit'
 
+# Навигация по строке (только в режиме ввода viins)
+bindkey -M viins '^A' beginning-of-line      # Ctrl-A: в начало строки
+bindkey -M viins '^E' end-of-line            # Ctrl-E: в конец строки
+bindkey -M viins '^B' backward-char          # Ctrl-B: на символ назад
+bindkey -M viins '^F' forward-char           # Ctrl-F: на символ вперед
+bindkey -M viins '^[b' backward-word         # Alt-B: на слово назад
+bindkey -M viins '^[f' forward-word          # Alt-F: на слово вперед
+
+# История команд
 bindkey -M viins '\e.' insert-last-word
+bindkey -M viins '^P' up-line-or-history     # Ctrl-P: предыдущая команда
+bindkey -M viins '^N' down-line-or-history   # Ctrl-N: следующая команда (возврат вперед по истории)
+bindkey -M viins '^R' history-incremental-search-backward # Ctrl-R: поиск по истории
+
+# Удаление текста (как в Bash)
+bindkey -M viins '^W' backward-kill-word     # Ctrl-W: удалить слово до курсора
+bindkey -M viins '^U' backward-kill-line     # Ctrl-U: удалить все до начала строки
+bindkey -M viins '^K' kill-line              # Ctrl-K: удалить все до конца строки
+bindkey -M viins '^H' backward-delete-char   # Ctrl-H: удалить символ слева (Backspace)
+bindkey -M viins '^?' backward-delete-char   # Backspace: корректное удаление в vi-режиме
 
 # --- 3. НАСТРОЙКА ИСТОРИИ ZSH ---
 HISTFILE=~/.zsh_history
