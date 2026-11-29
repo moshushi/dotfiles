@@ -1,0 +1,29 @@
+# Временный манифест для прогрева кэша бинарников при сборке Dockerfile.base.
+# Удаляется из образа сразу после выполнения `mise install`.
+
+[tools]
+# --- Редактор и навигация ---
+neovim = "latest"
+ripgrep = "latest"
+fd = "latest"
+fzf = "latest"
+
+# --- Git и работа с данными ---
+lazygit = "latest"
+delta = "latest"
+jq = "latest"
+yq = "latest"
+gh = "latest"
+glab = "latest"
+
+# --- REST API тестирование ---
+hurl = "latest"
+"npm:@mistweaverco/kulala-cli" = "latest"
+
+# --- Рантаймы (Python 3.13 и uv уже вшиты в базовый образ) ---
+node = "lts"
+go = "latest"
+
+[settings]
+idiomatic_version_file_enable_tools = ["python", "node", "go"]
+experimental = true

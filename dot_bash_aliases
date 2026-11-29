@@ -7,9 +7,9 @@ if command -v eza >/dev/null 2>&1; then
     alias ll='eza -lhGF --git --color=always --group-directories-first'
     # alias la='eza -lbhHigUmuSa --time-style=long-iso --git --color-scale'
     # alias la='eza -lahg --icons=always --git --color-scale --group-directories-first'
-    alias la='eza -lahg --icons=always --git --group-directories-first --color-scale--color=always'
+    alias la='eza -lahg --icons=always --git --group-directories-first --color-scale --'
     alias lt='eza --tree --level=2 --icons --group-directories-first'
-    alias lgit='eza -lh --git-tree --icons --group-directories-first'
+    alias lgit='eza -lh --git --tree --icons --group-directories-first'
     alias ltime='eza -lhd --sort=modified --icons --group-directories-first'
 else
     # Определение ОС для корректных флагов стандартного ls
@@ -100,3 +100,4 @@ else
 fi
 unset _BAT_CMD
 
+alias ap='ansible-playbook'

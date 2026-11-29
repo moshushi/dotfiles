@@ -2,9 +2,58 @@
 # ~/.bashrc
 #
 
-# If not running interactively, don't do anything
+# Если сессия не интерактивная, ничего не делаем
 [[ $- != *i* ]] && return
 
-alias ls='ls --color=auto'
+# Базовые алиасы и переменные окружения
 alias grep='grep --color=auto'
+alias ddgr='ddgr --unsafe'
+export BROWSER=w3m
+export GB_SUPER_MODIFIERS=1
+export LESS="-RF"
+export LESSUTFCHARDEF="E000-F8FF:p,F0000-FFFFD:p,100000-10FFFD:p"
+
+
+# Внешний вид приглашения командной строки
 PS1='[\u@\h \W]\$ '
+
+# Оптимизация истории команд
+export HISTSIZE=10000
+export HISTFILESIZE=20000
+# Игнорировать дубликаты и команды, начинающиеся с пробела
+export HISTCONTROL=ignoreboth:erasedups
+
+# Функция для быстрого поиска в Google через w3m
+google() {
+    if [ -z "$1" ]; then
+        echo "Использование: google ваш запрос"
+        return 1
+    fi
+    # Кодируем пробелы в плюсы для URL
+    local query="${*// /+}"
+    # query=$(local_encode "$*")
+    w3m "https://google.ru{query}"
+}
+
+# Подключение файла с расширенными алиасами (eza, bat и т.д.)
+if [ -f ~/.bash_aliases ]; then
+    . ~/.bash_aliases
+fi
+
+# Подключение всех модулей из папки .bashrc.d
+if [ -d ~/.bashrc.d ]; then
+    for file in ~/.bashrc.d/*.bash; do
+        [ -r "$file" ] && source "$file"
+    done
+    unset file
+fi
+
+
+# eval "$(_HF_COMPLETE=bash_source hf)"
+export HF_HUB_DISABLE_PROGRESS_BARS=0
+
+# девлаем возможность загона по cerr ошибки в clipboard c очисткой цвета при копировании
+
+cerr() {
+    "$@" 2> >(tee /dev/tty | sed -E 's/\x1B\[[0-9;0*[mK]//g' | wl-copy)
+}
