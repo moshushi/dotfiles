@@ -40,8 +40,8 @@ RUN sh -c "$(curl -fsLS get.chezmoi.io)" -- -b /usr/local/bin \
 # 3. Прогрев кэша CLI-утилит и рантаймов из mise.base.toml (без личных dotfiles)
 COPY mise.base.toml /root/.config/mise/config.toml
 RUN mise install --yes \
-    && mise cache clear \
-    && rm -f /root/.config/mise/config.toml
+    && mise cache clear
+#    && rm -f /root/.config/mise/config.toml
 
 # 4. Базовая директория для монтирования проектов
 WORKDIR /workspaces
