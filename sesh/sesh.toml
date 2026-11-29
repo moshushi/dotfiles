@@ -1,0 +1,36 @@
+# Управляется через chezmoi (dot_config/sesh/sesh.toml)
+# Используется ТОЛЬКО на хосте (Arch Linux).
+# Вызов в Tmux: Prefix + f (Ctrl+b -> f)
+
+# Настройки по умолчанию для любых директорий, открываемых через zoxide
+[default_session]
+startup_command = "nvim"
+
+# ==============================================================================
+# ПОСТОЯННЫЕ РАБОЧИЕ ПРОСТРАНСТВА (Ctrl+g в меню sesh)
+# ==============================================================================
+
+[[session]]
+name = "📝 obsidian-vault"
+path = "~/obsidian" # <-- Поменяйте на актуальный путь к вашему хранилищу Obsidian
+startup_command = "nvim"
+
+[[session]]
+name = "⚙️ dotfiles"
+path = "~/.local/share/chezmoi"
+startup_command = "nvim"
+
+[[session]]
+name = "🏗️ infra-docker"
+path = "~/.local/share/chezmoi/infra/docker"
+startup_command = "zsh"
+
+# ==============================================================================
+# ШАБЛОН ПОДКЛЮЧЕНИЯ К КОНТЕЙНЕРАМ ПРОЕКТОВ
+# ==============================================================================
+# Когда поднимете контейнер проекта, раскомментируйте и продублируйте блок ниже:
+#
+# [[session]]
+# name = "🐳 api-autotests"
+# path = "~/projects/api-autotests"
+# startup_command = "docker exec -it api-autotests-dev zsh"

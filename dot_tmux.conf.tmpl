@@ -1,0 +1,109 @@
+# Управляется через chezmoi (dot_tmux.conf.tmpl)
+
+# ==============================================================================
+# 1. БАЗОВЫЕ НАСТРОЙКИ И TRUECOLOR
+# ==============================================================================
+set -g default-terminal "tmux-256color"
+set -ag terminal-overrides ",xterm-256color:RGB,xterm-ghostty:RGB,alacritty:RGB"
+
+# Нумерация окон и панелей с 1 (удобнее для левой руки) и автоперенумерация
+set -g base-index 1
+setw -g pane-base-index 1
+set -g renumber-windows on
+
+# Убираем задержку Esc (критично для Neovim) и увеличиваем буфер скролла
+set -sg escape-time 0
+set -g history-limit 50000
+set -g focus-events on
+set -g mouse on
+
+# Vi-режим в режиме копирования (copy-mode)
+setw -g mode-keys vi
+bind-key -T copy-mode-vi 'v' send -X begin-selection
+bind-key -T copy-mode-vi 'y' send -X copy-selection-and-cancel
+
+# ==============================================================================
+# 2. ВЕТВЛЕНИЕ: КОНТЕЙНЕР VS ХОСТ (ПРЕФИКСЫ, БУФЕР ОБМЕНА И ЦВЕТА GRUVBOX)
+# ==============================================================================
+{{- if stat "/.dockerenv" }}
+# --- КОНТЕЙНЕР (Docker) ---
+unbind C-b
+set -g prefix C-Space
+bind C-Space send-prefix
+
+# Буфер обмена через нативный протокол терминала OSC 52
+set -s set-clipboard on
+set -as terminal-features ',xterm-256color:clipboard'
+
+# Статус-бар в стиле Gruvbox Orange (визуальный маркер контейнера)
+set -g status-style "bg=#282828,fg=#ebdbb2"
+set -g status-left "#[bg=#d65d0e,fg=#282828,bold]  #S #[bg=#282828,fg=#d65d0e] "
+set -g status-right "#[fg=#fe8019]CONTAINER #[fg=#a89984]| %H:%M "
+setw -g window-status-current-format "#[bg=#3c3836,fg=#fe8019,bold] #I:#W "
+setw -g window-status-format "#[fg=#a89984] #I:#W "
+
+{{- else }}
+# --- ХОСТ (Arch Linux) ---
+set -g prefix C-b
+bind C-b send-prefix
+
+# Интеграция системного буфера Wayland (wl-clipboard)
+set -s set-clipboard on
+bind-key -T copy-mode-vi 'y' send -X copy-pipe-and-cancel "wl-copy"
+
+# Быстрый вызов менеджера сессий sesh + fzf + zoxide (Prefix + f)
+bind-key "f" run-shell "sesh connect \"$(
+  sesh list --icons | fzf-tmux -p 80%,70% \
+    --no-sort --ansi --border-label ' sesh ' --prompt '⚡  ' \
+    --header '  ^a all ^t tmux ^g configs ^x zoxide ^d tmux kill ^f find' \
+    --bind 'tab:down,btab:up' \
+    --bind 'ctrl-a:change-prompt(⚡  )+reload(sesh list --icons)' \
+    --bind 'ctrl-t:change-prompt(🪟  )+reload(sesh list -t --icons)' \
+    --bind 'ctrl-g:change-prompt(⚙️  )+reload(sesh list -c --icons)' \
+    --bind 'ctrl-x:change-prompt(📁  )+reload(sesh list -z --icons)' \
+    --bind 'ctrl-f:change-prompt(🔎  )+reload(fd -H -d 2 -t d -E .Trash . ~)' \
+    --bind 'ctrl-d:execute(tmux kill-session -t {2..})+change-prompt(⚡  )+reload(sesh list --icons)'
+)\""
+
+# Статус-бар в стиле Gruvbox Green (визуальный маркер хоста)
+set -g status-style "bg=#282828,fg=#ebdbb2"
+set -g status-left "#[bg=#98971a,fg=#282828,bold]  #S #[bg=#282828,fg=#98971a] "
+set -g status-right "#[fg=#b8bb26]HOST #[fg=#a89984]| %H:%M "
+setw -g window-status-current-format "#[bg=#3c3836,fg=#b8bb26,bold] #I:#W "
+setw -g window-status-format "#[fg=#a89984] #I:#W "
+{{- end }}
+
+# Общие настройки статус-бара
+set -g status-position top
+set -g status-left-length 40
+set -g status-right-length 40
+set -g pane-border-style "fg=#3c3836"
+set -g pane-active-border-style "fg=#d79921"
+
+# ==============================================================================
+# 3. НАВИГАЦИЯ БЕЗ МЫШИ И УПРАВЛЕНИЕ ПАНЕЛЯМИ
+# ==============================================================================
+# Перезагрузка конфига: Prefix + r
+bind r source-file ~/.tmux.conf \; display-message "tmux.conf reloaded!"
+
+# Интуитивные сплиты в текущей директории: Prefix + | и Prefix + -
+bind | split-window -h -c "#{pane_current_path}"
+bind - split-window -v -c "#{pane_current_path}"
+bind c new-window -c "#{pane_current_path}"
+
+# Ресайз панелей на home row (Prefix + H/J/K/L)
+bind -r H resize-pane -L 5
+bind -r J resize-pane -D 5
+bind -r K resize-pane -U 5
+bind -r L resize-pane -R 5
+
+# Бесшовная навигация между панелями Tmux и окнами Neovim (Ctrl + h/j/k/l)
+is_vim="ps -o state= -o comm= -t '#{pane_tty}' | grep -iqE '^[^TXZ ]+ +(\\S+\\/)?g?(view|l?n?vim?x?|fzf)(diff)?$'"
+bind-key -n 'C-h' if-shell "$is_vim" 'send-keys C-h' 'select-pane -L'
+bind-key -n 'C-j' if-shell "$is_vim" 'send-keys C-j' 'select-pane -D'
+bind-key -n 'C-k' if-shell "$is_vim" 'send-keys C-k' 'select-pane -U'
+bind-key -n 'C-l' if-shell "$is_vim" 'send-keys C-l' 'select-pane -R'
+bind-key -T copy-mode-vi 'C-h' select-pane -L
+bind-key -T copy-mode-vi 'C-j' select-pane -D
+bind-key -T copy-mode-vi 'C-k' select-pane -U
+bind-key -T copy-mode-vi 'C-l' select-pane -R
