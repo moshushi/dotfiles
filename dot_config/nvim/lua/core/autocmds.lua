@@ -49,13 +49,45 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
--- Markdown (Obsidian): мягкий перенос длинных строк по словам
+-- Markdown (Obsidian): мягкий перенос, навигация по строкам и тоггл чекбоксов
 vim.api.nvim_create_autocmd("FileType", {
   group = augroup,
   pattern = "markdown",
-  callback = function()
+  callback = function(ev)
     vim.opt_local.wrap = true
     vim.opt_local.linebreak = true
+    vim.opt_local.textwidth = 0
+    -- Отключаем подсветку смешанной кириллицы/латиницы в текстовых заметках
+    vim.fn.clearmatches()
+
+    local opts = { buffer = ev.buf, silent = true }
+    -- Навигация по визуальным строкам внутри длинных абзацев
+    vim.keymap.set({ "n", "v" }, "j", "gj", opts)
+    vim.keymap.set({ "n", "v" }, "k", "gk", opts)
+
+    -- Переключение чекбоксов: - [ ] <-> - [x] по <localleader>x (Пробел + x)
+    vim.keymap.set("n", "<localleader>x", function()
+      local line = vim.api.nvim_get_current_line()
+      local updated, count = line:gsub("^(%s*[-*+] )%[%s%]", "%1[x]")
+      if count == 0 then
+        updated, count = line:gsub("^(%s*[-*+] )%[[xX]%]", "%1[ ]")
+      end
+      if count > 0 then
+        vim.api.nvim_set_current_line(updated)
+      end
+    end, vim.tbl_extend("force", opts, { desc = "Переключить чекбокс Markdown" }))
+
+    -- Быстрое создание новой заметки в ~/notes по <localleader>n (Пробел + n)
+    vim.keymap.set("n", "<localleader>n", function()
+      vim.ui.input({ prompt = "Новая заметка в ~/notes/: " }, function(name)
+        if name and name ~= "" then
+          if not name:match("%.md$") then
+            name = name .. ".md"
+          end
+          vim.cmd.edit(vim.fn.expand("~/notes/" .. name))
+        end
+      end)
+    end, vim.tbl_extend("force", opts, { desc = "Новая заметка в Obsidian Vault" }))
   end,
 })
 
