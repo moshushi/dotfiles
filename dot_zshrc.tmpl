@@ -1,0 +1,91 @@
+# Управляется через chezmoi (dot_zshrc.tmpl)
+# Если сессия не интерактивная, выходим
+[[ -o interactive ]] || return
+
+# --- 1. АКТИВАЦИЯ MISE (строго в начале для приоритета PATH) ---
+if command -v mise >/dev/null 2>&1; then
+    eval "$(mise activate zsh)"
+fi
+
+# --- 2. ОБЩИЕ ПЕРЕМЕННЫЕ ОКРУЖЕНИЯ И БАЗОВЫЕ АЛИАСЫ ---
+export EDITOR="nvim"
+export VISUAL="nvim"
+export LESS="-RF"
+export LESSUTFCHARDEF="E000-F8FF:p,F0000-FFFFD:p,100000-10FFFD:p"
+
+alias grep='grep --color=auto'
+alias v='nvim'
+alias lg='lazygit'
+
+# --- 3. НАСТРОЙКА ИСТОРИИ ZSH ---
+HISTFILE=~/.zsh_history
+HISTSIZE=10000
+SAVEHIST=20000
+setopt HIST_IGNORE_ALL_DUPS  # Удалять старые дубликаты
+setopt HIST_IGNORE_SPACE     # Не писать команды, начинающиеся с пробела
+setopt SHARE_HISTORY         # Мгновенно шарить историю между окнами Tmux
+
+# --- 4. АВТОДОПОЛНЕНИЕ И НАВИГАЦИЯ ---
+autoload -Uz compinit && compinit
+zstyle ':completion:*' menu select
+
+if command -v fzf >/dev/null 2>&1; then
+    source <(fzf --zsh)
+fi
+
+{{- if stat "/.dockerenv" }}
+# ==============================================================================
+# ВЕТКА КОНТЕЙНЕРА (Docker)
+# ==============================================================================
+PROMPT='%F{208}[container:%1~]%f %# '
+
+# Захват stderr в системный буфер хоста через OSC 52
+cerr() {
+    "$@" 2> >(tee /dev/tty | sed -E 's/\x1B\[[0-9;]*[mK]//g' | {
+        local data=$(base64 | tr -d '\n')
+        printf "\033]52;c;%s\a" "$data" > /dev/tty
+    })
+}
+
+{{- else }}
+# ==============================================================================
+# ВЕТКА ХОСТА (Arch Linux)
+# ==============================================================================
+PROMPT='%F{green}[%n@%m %1~]%f %# '
+
+export BROWSER=w3m
+export GB_SUPER_MODIFIERS=1
+export HF_HUB_DISABLE_PROGRESS_BARS=0
+
+alias ddgr='ddgr --unsafe'
+
+# Умный cd (zoxide) только на хосте
+if command -v zoxide >/dev/null 2>&1; then
+    eval "$(zoxide init zsh)"
+fi
+
+# Поиск в Google через w3m
+google() {
+    if [ -z "$1" ]; then
+        echo "Использование: google ваш запрос"
+        return 1
+    fi
+    local query="${*// /+}"
+    w3m "https://google.ru{query}"
+}
+
+# Захват stderr в буфер Wayland (с очисткой ANSI-цветов)
+cerr() {
+    "$@" 2> >(tee /dev/tty | sed -E 's/\x1B\[[0-9;]*[mK]//g' | wl-copy)
+}
+{{- end }}
+
+# --- 5. ПОДКЛЮЧЕНИЕ МОДУЛЬНЫХ КОНФИГОВ ---
+[ -f ~/.zsh_aliases ] && source ~/.zsh_aliases
+
+if [ -d ~/.zshrc.d ]; then
+    for file in ~/.zshrc.d/*.zsh(N); do
+        [ -r "$file" ] && source "$file"
+    done
+    unset file
+fi

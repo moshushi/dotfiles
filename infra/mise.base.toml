@@ -7,6 +7,8 @@ neovim = "latest"
 ripgrep = "latest"
 fd = "latest"
 fzf = "latest"
+eza = "latest"
+bat = "latest"
 
 # --- Git и работа с данными ---
 lazygit = "latest"
