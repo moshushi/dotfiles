@@ -1,0 +1,19 @@
+sort_order = [
+  "tmux",
+  "config",
+  "zoxide",
+]
+
+[[session]]
+name = "notes"
+path = "~/notes"
+startup_command = "nvim"
+
+[[session]]
+name = "dotfiles"
+path = "~/.local/share/chezmoi"
+startup_command = "nvim"
+
+[[session]]
+name = "projects"
+path = "~/myProjects"
