@@ -9,7 +9,6 @@ ripgrep = "latest"
 fd = "latest"
 fzf = "latest"
 eza = "latest"
-bat = "latest"
 lazygit = "latest"
 delta = "latest"
 jq = "latest"
@@ -22,9 +21,11 @@ node = "lts"
 
 {{- if stat "/.dockerenv" }}
 # --- ТОЛЬКО КОНТЕЙНЕР ---
+bat = "0.24.0" # Debian Bookworm (GLIBS 2.36)
 go = "latest"
 {{- else }}
 # --- ТОЛЬКО ХОСТ (Arch Linux) ---
+bat = "latest"
 python = "3.13"
 uv = "latest"
 "github:joshmedeski/sesh" = "latest"

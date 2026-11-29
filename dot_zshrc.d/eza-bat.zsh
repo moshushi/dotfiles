@@ -63,7 +63,7 @@ if [ -n "$_BAT_CMD" ]; then
     export PAGER="$_BAT_CMD --paging=always"
     export MANPAGER="sh -c 'col -bx | $_BAT_CMD -l man -p'"
 
-    alias cat="$_BAT_CMD --style=plain" 
+    # alias cat="$_BAT_CMD --style=plain" 
     alias bat="$_BAT_CMD"
     alias batp="$_BAT_CMD --style=plain"
     alias catn="$_BAT_CMD --style=numbers" 

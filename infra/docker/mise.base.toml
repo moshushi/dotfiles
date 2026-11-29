@@ -9,7 +9,7 @@ ripgrep = "latest"
 fd = "latest"
 fzf = "latest"
 eza = "latest"
-bat = "latest"
+bat = "0.24.0" # Debian Bookworm (GLIBS 2.36)
 
 # --- Git и работа с данными ---
 lazygit = "latest"
