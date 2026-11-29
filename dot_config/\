@@ -1,0 +1,34 @@
+# Управляется через chezmoi (dot_config/mise/config.toml.tmpl).
+# При изменении общего списка инструментов синхронизируйте его с infra/docker/mise.base.toml.
+
+[tools]
+# --- ОБЩИЙ СТЕК (хост и контейнер) ---
+neovim = "latest"
+ripgrep = "latest"
+fd = "latest"
+fzf = "latest"
+lazygit = "latest"
+delta = "latest"
+jq = "latest"
+yq = "latest"
+hurl = "latest"
+gh = "latest"
+glab = "latest"
+node = "lts"
+"npm:@mistweaverco/kulala-cli" = "latest"
+
+{{- if stat "/.dockerenv" }}
+# --- ТОЛЬКО КОНТЕЙНЕР ---
+go = "latest"
+{{- else }}
+# --- ТОЛЬКО ХОСТ (Arch Linux) ---
+python = "3.13"
+uv = "latest"
+sesh = "latest"
+zoxide = "latest"
+"pipx:ipython" = "latest"
+{{- end }}
+
+[settings]
+idiomatic_version_file_enable_tools = ["python", "node", "go"]
+experimental = true
