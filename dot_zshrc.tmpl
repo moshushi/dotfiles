@@ -110,3 +110,41 @@ if [ -d ~/.zshrc.d ]; then
     done
     unset file
 fi
+
+# --- 6. ГЕНЕРАТОР НОВЫХ ПРОЕКТОВ ИЗ ШАБЛОНОВ CHEZMOI ---
+newproj() {
+    local tpl="$1"
+    local name="$2"
+    local tpl_dir="$HOME/.local/share/chezmoi/infra/templates/$tpl"
+    local target_dir="$HOME/myProjects/$name"
+
+    if [ -z "$tpl" ] || [ -z "$name" ]; then
+        echo "Использование: newproj <шаблон> <имя-проекта>"
+        echo "Доступные шаблоны:"
+        ls -1 "$HOME/.local/share/chezmoi/infra/templates/"
+        return 1
+    fi
+
+    if [ ! -d "$tpl_dir" ]; then
+        echo "Ошибка: шаблон '$tpl' не найден в $tpl_dir"
+        return 1
+    fi
+
+    if [ -e "$target_dir" ]; then
+        echo "Ошибка: директория '$target_dir' уже существует"
+        return 1
+    fi
+
+    mkdir -p "$target_dir"
+    cp -a "$tpl_dir/." "$target_dir/"
+
+    [ -f "$target_dir/.env.example" ] && cp "$target_dir/.env.example" "$target_dir/.env"
+
+    # Подставляем реальный GitHub-логин во все конфиги шаблона (devcontainer.json, go.mod и др.)
+    find "$target_dir" -maxdepth 3 -type f -exec sed -i 's/<ВАШ_GITHUB_ЛОГИН>/moshushi/g' {} +
+
+    cd "$target_dir" || return 1
+    git init -b main >/dev/null
+    echo "Проект '$name' развёрнут из шаблона '$tpl' в $target_dir"
+    echo "Запуск контейнера: devcontainer up --workspace-folder ."
+}

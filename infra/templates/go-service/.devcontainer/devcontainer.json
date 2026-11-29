@@ -1,0 +1,8 @@
+{
+  "name": "Go Service DevContainer",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspaces/go-service",
+  "postCreateCommand": "mkdir -p ~/.ssh && ssh-keyscan -H github.com >> ~/.ssh/known_hosts 2>/dev/null && chezmoi init --apply git@github.com:<ВАШ_GITHUB_ЛОГИН>/dotfiles.git && mise install --yes && ([ -f go.mod ] && go mod download || true)",
+  "remoteUser": "root"
+}

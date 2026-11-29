@@ -1,0 +1,14 @@
+### 1. GET-запрос с параметрами и авторизацией из .env
+GET {{$dotenv API_BASE_URL}}/get?suite=http
+Authorization: Bearer {{$dotenv API_TOKEN}}
+Accept: application/json
+
+### 2. POST-запрос с JSON-телом
+POST {{$dotenv API_BASE_URL}}/post
+Authorization: Bearer {{$dotenv API_TOKEN}}
+Content-Type: application/json
+
+{
+  "project": "sdet-template",
+  "runner": "http-client"
+}

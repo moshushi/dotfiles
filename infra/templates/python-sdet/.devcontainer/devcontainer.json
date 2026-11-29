@@ -1,0 +1,16 @@
+{
+  "name": "Python SDET DevContainer",
+  "image": "terminal-ide-base:latest",
+  "runArgs": [
+    "--env-file",
+    "${localWorkspaceFolder}/.env"
+  ],
+  "mounts": [
+    "source=${localEnv:SSH_AUTH_SOCK},target=/ssh-agent,type=bind"
+  ],
+  "containerEnv": {
+    "SSH_AUTH_SOCK": "/ssh-agent"
+  },
+  "postCreateCommand": "mkdir -p ~/.ssh && ssh-keyscan -H github.com >> ~/.ssh/known_hosts 2>/dev/null && chezmoi init --apply git@github.com:<ВАШ_GITHUB_ЛОГИН>/dotfiles.git && mise install --yes && ([ -f pyproject.toml ] && uv sync || true)",
+  "remoteUser": "root"
+}

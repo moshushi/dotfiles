@@ -1,0 +1,32 @@
+[project]
+name = "sdet-e2e-tests"
+version = "0.1.0"
+description = "UI & E2E test suite with Playwright"
+requires-python = ">=3.13"
+dependencies = [
+    "playwright>=1.50.0",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.7.0",
+    "python-dotenv>=1.0.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-playwright>=0.6.2",
+    "pytest-xdist>=3.6.0",
+    "ruff>=0.9.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-v --tb=short --browser=chromium --headless --screenshot=only-on-failure --tracing=retain-on-failure"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+

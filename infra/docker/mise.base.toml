@@ -21,7 +21,7 @@ glab = "latest"
 
 # --- REST API тестирование ---
 hurl = "latest"
-"npm:@mistweaverco/kulala-cli" = "latest"
+"npm:httpyac" = "latest"
 
 # --- Рантаймы (Python 3.13 и uv уже вшиты в базовый образ) ---
 node = "lts"
