@@ -63,7 +63,7 @@ def hh(func=None) -> None:
     right_col = rows[half:]
 
     lines = [
-        f"{_YELLOW}🧮 Команды скретчпада{_RESET} {_DIM}(подробнее в пейджере: hh(имя) | выход из пейджера: q){_RESET}",
+        f"{_YELLOW}∑ Команды скретчпада{_RESET} {_DIM}(подробнее в пейджере: hh(имя) | выход из пейджера: q){_RESET}",
     ]
     for idx in range(half):
         left = left_col[idx]
@@ -73,4 +73,10 @@ def hh(func=None) -> None:
     print("\n".join(lines))
 
 
-print(f"{_GRAY}🧮 IPython готов (автокопирование: ВКЛ | справка: {_YELLOW}hh(){_GRAY}){_RESET}")
+# print(f"{_GRAY}🧮 IPython готов (автокопирование: ВКЛ | справка: {_YELLOW}hh(){_GRAY}){_RESET}")
+
+# print(
+#     f"{_GRAY} \u000f0a9a  IPython готов (автокопирование: ВКЛ | справка: {_YELLOW}hh(){_GRAY}){_RESET}"
+# )
+
+print(f"{_GRAY}∑ IPython готов (автокопирование: ВКЛ | справка: {_YELLOW}hh(){_GRAY}){_RESET}")

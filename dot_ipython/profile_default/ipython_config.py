@@ -1,7 +1,7 @@
 """
 Конфигурация оболочки IPython 9.x.
 Управляется через chezmoi: dot_ipython/profile_default/ipython_config.py
-Логика скретчпад-калькулятора вынесена в startup/00-calc.py, справка — в startup/99-help.py.
+Модули скретчпад-калькулятора загружаются из startup/ (00-env.py .. 99-help.py).
 """
 
 c = get_config()  # noqa: F821
