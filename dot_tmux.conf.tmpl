@@ -33,7 +33,8 @@ bind C-Space send-prefix
 
 # Буфер обмена через нативный протокол терминала OSC 52
 set -s set-clipboard on
-set -as terminal-features ',xterm-256color:clipboard'
+set -g allow-passthrough on
+set -as terminal-features ',*:clipboard'
 
 # Статус-бар в стиле Gruvbox Orange (визуальный маркер контейнера)
 set -g status-style "bg=#282828,fg=#ebdbb2"

@@ -17,3 +17,18 @@ if vim.uv.os_uname().sysname == "Windows_NT" then
   local local_app_path = os.getenv("LOCALAPPDATA")
   vim.g.python3_host_prog = local_app_path .. "\\nvim-data\\provider-python\\Scripts\\python.exe"
 end
+
+-- Явный провайдер буфера обмена OSC 52 внутри Docker-контейнера (не зависит от $TERM)
+if vim.uv.fs_stat("/.dockerenv") then
+  vim.g.clipboard = {
+    name = "OSC 52",
+    copy = {
+      ["+"] = require("vim.ui.clipboard.osc52").copy("+"),
+      ["*"] = require("vim.ui.clipboard.osc52").copy("*"),
+    },
+    paste = {
+      ["+"] = require("vim.ui.clipboard.osc52").paste("+"),
+      ["*"] = require("vim.ui.clipboard.osc52").paste("*"),
+    },
+  }
+end
