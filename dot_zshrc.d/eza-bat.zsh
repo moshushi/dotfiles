@@ -3,23 +3,23 @@
 # ==============================================================================
 if command -v eza >/dev/null 2>&1; then
     # Базовый и расширенный вывод eza (размеры в человеческих единицах по умолчанию с -l)
-    alias l='eza -lh --icons --group-directories-first'
-    alias ls='eza --icons=always --color=always --group-directories-first'
-    alias ll='eza -lhGF --git --color=always --group-directories-first'
-    alias la='eza -lahg --icons=always --git --group-directories-first --color-scale --'
+    alias l='eza -lh --icons=auto --group-directories-first'
+    alias ls='eza --icons=auto --group-directories-first'
+    alias ll='eza -lhGF --git --icons=auto --group-directories-first'
+    alias la='eza -lahg --icons=auto --git --group-directories-first --color-scale --'
     
     # Фильтрация по директориям и файлам (включая скрытые)
-    alias ld='eza -lD --icons'
-    alias lda='eza -laD --icons'
-    alias lf='eza -lf --icons --color=always'
-    alias lfa='eza -laf --icons --color=always'
+    alias ld='eza -lD --icons=auto'
+    alias lda='eza -laD --icons=auto'
+    alias lf='eza -lf --icons --icons=auto'
+    alias lfa='eza -laf --icons --icons=auto'
     
     # Дерево каталогов и сортировки
-    alias lt='eza --tree --level=2 --icons --group-directories-first'
-    alias lta='eza --tree --level=2 -a --icons --group-directories-first --ignore-glob=".git|.venv|node_modules|__pycache__"'
-    alias lgit='eza -lh --git --tree --icons --group-directories-first'
-    alias ltime='eza -lhd --sort=modified --icons --group-directories-first'
-    alias lsize='eza -lah --sort=size --reverse --icons --group-directories-first'
+    alias lt='eza --tree --level=2 --icons=auto --group-directories-first'
+    alias lta='eza --tree --level=2 -a --icons=auto --group-directories-first --ignore-glob=".git|.venv|node_modules|__pycache__"'
+    alias lgit='eza -lh --git --tree --icons=auto --group-directories-first'
+    alias ltime='eza -lhd --sort=modified --icons=auto --group-directories-first'
+    alias lsize='eza -lah --sort=size --reverse --icons=auto --group-directories-first'
 else
     # Фоллбеки для стандартного ls (если eza не установлен)
     if [ "$(uname)" = "Darwin" ]; then
