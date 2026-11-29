@@ -4,6 +4,7 @@
 [tools]
 # --- Редактор и навигация ---
 neovim = "latest"
+tree-sitter = "latest"
 ripgrep = "latest"
 fd = "latest"
 fzf = "latest"

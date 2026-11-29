@@ -8,7 +8,7 @@ require("core.keymaps")
 require("core.autocmds")
 require("core.neovide")
 
-local gh = "https://github.com"
+local gh = "https://github.com/"
 
 -- 2. Редактирование системных файлов через sudo (только на хосте)
 if vim.uv.os_uname().sysname == "Linux" and not vim.uv.fs_stat("/.dockerenv") then
