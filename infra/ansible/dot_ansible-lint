@@ -1,0 +1,33 @@
+---
+# Профиль production активирует самый строгий набор встроенных проверок
+profile: production
+
+# Исключаем служебные директории, виртуальные окружения и кэш Molecule
+exclude_paths:
+  - .cache/
+  - .venv/
+  - venv/
+  - .molecule/
+  - molecule/*/prepare.yml
+
+# Принудительно переводим предупреждения в разряд блокирующих ошибок (ломают CI)
+warn_list: []
+
+# Явно включаем критически важные правила из нашего стандарта
+enable_list:
+  - fqcn[action-core]        # Требовать полные имена модулей (ansible.builtin.copy)
+  - fqcn[action]             # Требовать полные имена для модулей из коллекций
+  - package-latest           # Запрет на state: latest
+  - risky-file-permissions   # Требовать явного указания mode: '0644' в file/copy/template
+  - risky-shell-pipe         # Требовать pipefail при использовании | в shell
+  - no-changed-when          # Запрет на command/shell без changed_when, creates или removes
+  - no-log-password          # Требовать no_log: true при работе с паролями и ключами
+  - name[missing]            # У каждой задачи должно быть имя name:
+  - name[casing]             # Имя задачи должно начинаться с заглавной буквы
+  - var-naming[no-role-prefix] # Переменные внутри роли должны начинаться с префикса роли_
+
+# Настройка длины строк и правил YAML
+rules:
+  line-length:
+    max: 120
+    allow-non-breakable-words: true
