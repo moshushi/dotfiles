@@ -68,12 +68,20 @@ vim.api.nvim_create_autocmd("FileType", {
     -- Переключение чекбоксов: - [ ] <-> - [x] по <localleader>x (Пробел + x)
     vim.keymap.set("n", "<localleader>x", function()
       local line = vim.api.nvim_get_current_line()
-      local updated, count = line:gsub("^(%s*[-*+] )%[ %]", "%1[x]")
+      local updated, count = line:gsub("%[ %]", "[x]", 1)
       if count == 0 then
-        updated, count = line:gsub("^(%s*[-*+] )%[[xX]%]", "%1[ ]")
+        updated, count = line:gsub("%[%]", "[x]", 1)
+      end
+      if count == 0 then
+        updated, count = line:gsub("%[[xX]%]", "[ ]", 1)
       end
       if count > 0 then
         vim.api.nvim_set_current_line(updated)
+      else
+        local with_box, added = line:gsub("^(%s*[-*+]%s+)", "%1[ ] ", 1)
+        if added > 0 then
+          vim.api.nvim_set_current_line(with_box)
+        end
       end
     end, vim.tbl_extend("force", opts, { desc = "Переключить чекбокс Markdown" }))
 
