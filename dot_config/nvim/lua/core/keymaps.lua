@@ -7,6 +7,7 @@ map("n", ":", ";", { noremap = true })
 -- Управление конфигурацией
 map("n", "<leader>sr", ":source $MYVIMRC<CR>", { desc = "Перезагрузить init.lua" })
 map("n", "<leader>ec", ":edit $MYVIMRC<CR>", { desc = "Открыть init.lua" })
+map("n", "<leader>e", ":Ex<CR>", { desc = "Открыть файловый менеджер (Netrw)" })
 map("n", "<leader>l", ":set list!<CR>", { desc = "Переключить невидимые символы" })
 map("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Сбросить подсветку поиска" })
 
