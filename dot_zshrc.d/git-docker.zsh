@@ -32,3 +32,15 @@ if [ ! -f /.dockerenv ] && command -v devcontainer >/dev/null 2>&1; then
     alias dce="devcontainer exec --workspace-folder . zsh"
     alias dcr="devcontainer up --remove-existing-container --workspace-folder ."
 fi
+
+    # Безопасное выключение и перезагрузка (остановка Docker + отмонтирование Windows-раздела)
+    off() {
+        docker stop $(docker ps -q) 2>/dev/null
+        sudo umount /mnt/windows 2>/dev/null
+        systemctl poweroff
+    }
+    reb() {
+        docker stop $(docker ps -q) 2>/dev/null
+        sudo umount /mnt/windows 2>/dev/null
+        systemctl reboot
+    }
