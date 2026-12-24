@@ -1,0 +1,19 @@
+- model_id: qwen # <- Ваше короткое имя для команды: llm -m qwen
+  model_name: qwen3.6 # <- Должно 1-в-1 совпадать с ключом из llama-swap
+  api_base: "http://localhost:8080/v1"
+
+- model_id: coder # <- Ваше короткое имя для команды: llm -m qwen
+  model_name: qwen3-coder # <- Должно 1-в-1 совпадать с ключом из llama-swap
+  api_base: "http://localhost:8080/v1"
+
+- model_id: anal # <- Ваше короткое имя для команды: llm -m qwen
+  model_name: gemma4-26b # <- Должно 1-в-1 совпадать с ключом из llama-swap
+  api_base: "http://localhost:8080/v1"
+
+- model_id: fast # <- Ваше короткое имя для команды: llm -m qwen
+  model_name: gemma4-12b # <- Должно 1-в-1 совпадать с ключом из llama-swap
+  api_base: "http://localhost:8080/v1"
+
+- model_id: josi # <- Ваше короткое имя для команды: llm -m qwen
+  model_name: josiefied-30b # <- Должно 1-в-1 совпадать с ключом из llama-swap
+  api_base: "http://localhost:8080/v1"
