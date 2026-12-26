@@ -1,0 +1,39 @@
+# Управляется через chezmoi
+# Модель по умолчанию (формат: имя_клиента:имя_модели_из_llama-swap)
+model: llamaswap:qwen4-35b
+
+# Настройки интерфейса и вывода
+stream: true # Потоковый вывод текста
+keybindings: vi # Vim-биндинги в строке ввода REPL (или default)
+wrap: no # Не резать длинные строки кода при копировании
+
+# Показ статистики после ответа (токены и время)
+# В свежих версиях aichat отображает usage в REPL/выводе, если сервер их отдает
+save_session: true # Сохранять историю диалогов
+compress_threshold: 16000
+
+clients:
+  - type: openai-compatible
+    name: llamaswap
+    api_base: http://localhost:8080/v1
+    api_key: dummy
+    extra:
+      # Увеличиваем таймаут (в секундах), чтобы aichat не отвалился,
+      # пока llama-swap выгружает одну тяжелую модель и грузит другую
+      connect_timeout: 10
+    models:
+      - name: qwen4-35b
+        max_input_tokens: 32768
+      - name: qwen4-ocr
+        max_input_tokens: 8192
+        supports_vision: true
+      - name: qwen3-coder-30b
+        max_input_tokens: 32768
+      - name: qwen3.6-architect
+        max_input_tokens: 32768
+      - name: gemma4-26b-analyst
+        max_input_tokens: 32768
+      - name: gemma4-12b-fast
+        max_input_tokens: 32768
+      - name: josiefied-qwen3-30b
+        max_input_tokens: 32768
