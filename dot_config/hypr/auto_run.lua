@@ -1,7 +1,7 @@
 hl.on("hyprland.start", function()
     -- Панель статуса и обои (статичный маскот через hyprpaper.conf)
     hl.exec_cmd("waybar")
-    hl.exec_cmd("hyprpaper")
+    -- hl.exec_cmd("hyprpaper")
 
     -- Фоновый запуск мессенджера (правило в silent_window.lua спрячет его в special:tg)
     hl.exec_cmd("AyuGram")
