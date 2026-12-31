@@ -3,3 +3,6 @@ infra/
 README.md
 LICENSE
 .gitignore
+AGENTS.md
+opencode.json
+.opencode/

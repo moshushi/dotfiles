@@ -1,6 +1,12 @@
 {
   "$schema": "https://opencode.ai",
-  "model": "llama-swap/qwen3-coder-30b",
+  "references": {
+    "obsidian": {
+      "path": "/home/lis/Documents/ObsidianVault",
+      "description": "Персональная база знаний Obsidian для конспектов, логов настроек и гайдов по Arch Linux"
+    }
+  },
+  "model": "llama-swap/qwen3.6-14b",
   "providers": {
     "llama-swap": {
       "name": "Local llama-swap (RTX 3060 12GB)",
@@ -10,6 +16,23 @@
         "apiKey": "sk-local-no-key-required"
       },
       "models": {
+        "qwen3.6-14b": {
+          "modelID": "qwen3.6-14b",
+          "name": "Qwen 3.6 14B (Fast VRAM Coder)",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 32768,
+            "output": 8192
+          }
+        },
         "qwen4-35b": {
           "modelID": "qwen4-35b",
           "name": "Qwen 4 35B-A3B (General & Reasoning)",

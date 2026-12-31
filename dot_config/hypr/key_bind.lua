@@ -1,9 +1,13 @@
 local mod = "SUPER"
 
 -- 1. Базовое управление и запуск приложений
-hl.bind(mod .. " + Return", hl.dsp.exec_cmd("alacritty"))
+-- Терминал переведён на CPU (0 MiB VRAM); закомментирована версия с GPU-ускорением
+-- hl.bind(mod .. " + Return", hl.dsp.exec_cmd("alacritty"))
+hl.bind(mod .. " + Return", hl.dsp.exec_cmd("LIBGL_ALWAYS_SOFTWARE=1 alacritty"))
 hl.bind(mod .. " + D", hl.dsp.exec_cmd("fuzzel"))
+-- Chrome (GPU): отдельный профиль для 4K-видео и WebGL (занимает ~110+ MiB VRAM, закрывать перед стартом bel-server)
 hl.bind(mod .. " + SHIFT + B", hl.dsp.exec_cmd("google-chrome-stable --ozone-platform-hint=auto --ozone-platform=wayland --user-data-dir=/home/lis/.config/google-chrome-gpu"))
+-- Chrome (CPU): основной профиль без аппаратного ускорения (0 MiB VRAM, работает параллельно с bel-server)
 hl.bind(mod .. " + B", hl.dsp.exec_cmd("google-chrome-stable --ozone-platform-hint=auto --ozone-platform=wayland --disable-gpu"))
 
 hl.bind(mod .. " + Q", hl.dsp.window.close())
