@@ -4,7 +4,7 @@ hl.on("hyprland.start", function()
     -- hl.exec_cmd("hyprpaper")
 
     -- Фоновый запуск мессенджера (правило в silent_window.lua спрячет его в special:tg)
-    hl.exec_cmd("AyuGram")
+    hl.exec_cmd("LIBGL_ALWAYS_SOFTWARE=1 AyuGram")
 
     -- Предзапуск выпадающего терминала и чистого ipython в скрытые скретчпады
     hl.exec_cmd("alacritty --class dropdown")
