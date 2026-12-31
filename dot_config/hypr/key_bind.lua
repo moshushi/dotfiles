@@ -3,7 +3,9 @@ local mod = "SUPER"
 -- 1. Базовое управление и запуск приложений
 hl.bind(mod .. " + Return", hl.dsp.exec_cmd("alacritty"))
 hl.bind(mod .. " + D", hl.dsp.exec_cmd("fuzzel"))
-hl.bind(mod .. " + B", hl.dsp.exec_cmd("google-chrome-stable --ozone-platform-hint=auto --ozone-platform=wayland"))
+hl.bind(mod .. " + SHIFT + B", hl.dsp.exec_cmd("google-chrome-stable --ozone-platform-hint=auto --ozone-platform=wayland --user-data-dir=/home/lis/.config/google-chrome-gpu"))
+hl.bind(mod .. " + B", hl.dsp.exec_cmd("google-chrome-stable --ozone-platform-hint=auto --ozone-platform=wayland --disable-gpu"))
+
 hl.bind(mod .. " + Q", hl.dsp.window.close())
 hl.bind(mod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
 hl.bind(mod .. " + V", hl.dsp.window.float({ action = "toggle" }))

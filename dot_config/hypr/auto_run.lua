@@ -7,6 +7,6 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("LIBGL_ALWAYS_SOFTWARE=1 AyuGram")
 
     -- Предзапуск выпадающего терминала и чистого ipython в скрытые скретчпады
-    hl.exec_cmd("alacritty --class dropdown")
-    hl.exec_cmd("alacritty --class calc -e ipython --no-banner --no-confirm-exit")
+    hl.exec_cmd("LIBGL_ALWAYS_SOFTWARE=1 alacritty --class dropdown")
+    hl.exec_cmd("LIBGL_ALWAYS_SOFTWARE=1 alacritty --class calc -e ipython --no-banner --no-confirm-exit")
 end)
