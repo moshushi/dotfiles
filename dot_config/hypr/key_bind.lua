@@ -1,17 +1,16 @@
+local common = require("common")
 local mod = "SUPER"
 
 -- 1. Базовое управление и запуск приложений
--- Терминал переведён на CPU (0 MiB VRAM); закомментирована версия с GPU-ускорением
--- hl.bind(mod .. " + Return", hl.dsp.exec_cmd("alacritty"))
-hl.bind(mod .. " + Return", hl.dsp.exec_cmd("LIBGL_ALWAYS_SOFTWARE=1 alacritty"))
-hl.bind(mod .. " + D", hl.dsp.exec_cmd("fuzzel"))
+hl.bind(mod .. " + Return", hl.dsp.exec_cmd(common.cpu_env .. "alacritty"))
+hl.bind(mod .. " + D", hl.dsp.exec_cmd(common.cpu_env .. "fuzzel"))
 -- Chrome (GPU): отдельный профиль для 4K-видео и WebGL (занимает ~110+ MiB VRAM, закрывать перед стартом bel-server)
 hl.bind(mod .. " + SHIFT + B", hl.dsp.exec_cmd("google-chrome-stable --ozone-platform-hint=auto --ozone-platform=wayland --user-data-dir=/home/lis/.config/google-chrome-gpu"))
 -- Chrome (CPU): основной профиль без аппаратного ускорения (0 MiB VRAM, работает параллельно с bel-server)
-hl.bind(mod .. " + B", hl.dsp.exec_cmd("google-chrome-stable --ozone-platform-hint=auto --ozone-platform=wayland --disable-gpu"))
-
+hl.bind(mod .. " + B", hl.dsp.exec_cmd(common.cpu_env .. "google-chrome-stable --ozone-platform-hint=auto --ozone-platform=wayland --disable-gpu"))
 hl.bind(mod .. " + Q", hl.dsp.window.close())
 hl.bind(mod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
+
 hl.bind(mod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mod .. " + E", hl.dsp.layout("togglesplit"))
 hl.bind(mod .. " + O", hl.dsp.window.set_prop({ prop = "opaque", value = "toggle" }))
@@ -83,7 +82,7 @@ hl.bind(mod .. " + S", function()
     if drop_win then
         hl.dispatch(hl.dsp.workspace.toggle_special("term"))
     else
-        hl.exec_cmd("alacritty --class dropdown")
+        hl.exec_cmd(common.cpu_env .. "alacritty --class dropdown")
         hl.dispatch(hl.dsp.workspace.toggle_special("term"))
     end
 end)
@@ -95,7 +94,7 @@ hl.bind(mod .. " + C", function()
     if calc_win then
         hl.dispatch(hl.dsp.workspace.toggle_special("calc"))
     else
-        hl.exec_cmd("alacritty --class calc -e ipython --no-banner --no-confirm-exit")
+        hl.exec_cmd(common.cpu_env .. "alacritty --class calc -e ipython --no-banner --no-confirm-exit")
         hl.dispatch(hl.dsp.workspace.toggle_special("calc"))
     end
 end)
@@ -107,7 +106,7 @@ hl.bind(mod .. " + T", function()
     if ayu_win then
         hl.dispatch(hl.dsp.workspace.toggle_special("tg"))
     else
-        hl.exec_cmd("AyuGram")
+        hl.exec_cmd(common.cpu_env .. "AyuGram")
         hl.dispatch(hl.dsp.workspace.toggle_special("tg"))
     end
 end)
